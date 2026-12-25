@@ -9,7 +9,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  administration: write
 
 # 同时只跑一个发布，新的 push 顶掉正在排队的旧任务。
 concurrency:
