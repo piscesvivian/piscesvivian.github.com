@@ -21,6 +21,22 @@ const projects = [
     image: '/solishadow.jpg',
     imageAlt: 'SoliShadow 的结果页：左边重复组列表，中间同一个场景的四份副本，右边是预览面板',
   },
+  {
+    name: 'dsh-mini-egg',
+    tag: '插件 · 在用',
+    blurb:
+      'DeepSeek Harness 的插件。在对话里发一句「你好mini」，页面正中升起一块 MINI 车机风格的圆屏桌面：弧仪表、圆形应用窗口、会说话的圆环。',
+    points: [
+      '唤醒词与确认词在宿主侧就拦住了，不进模型、不占 token',
+      '「明白了」念完再停一秒才放视频，视频从仪器层背后流过去，播完淡回桌面',
+      '上下文占用、缓存命中、累计 token 都是当前会话的真实事件',
+    ],
+    links: [{ label: '源码', href: 'https://github.com/piscesvivian/dsh-mini-egg' }],
+    video: '/dsh-mini-egg.mp4',
+    poster: '/dsh-mini-egg-poster.jpg',
+    videoNote: '真实录屏：发一句「你好mini」，圆屏升起来。',
+    imageAlt: '圆屏桌面在 DeepSeek Harness 里升起：中间是圆环与视频，周围是上下文、缓存、风扇三条弧仪表',
+  },
 ];
 ---
 
@@ -46,14 +62,14 @@ const projects = [
 </section>
 
 <section id="work" class="scroll-mt-24">
-  <div class="mb-6 flex items-end justify-between gap-4">
+  <div class="mb-0 flex items-end justify-between gap-4">
     <h2 class="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">Projects</h2>
     <span class="text-[0.85rem] text-[var(--fg-mute)]">都是自己每天在用的东西</span>
   </div>
 
   {
     projects.map((p) => (
-      <article class="card overflow-hidden">
+      <article class="card mt-6 overflow-hidden">
         <div class="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
           <div class="order-2 flex flex-col justify-center p-7 sm:p-9 lg:order-1">
             <div class="flex flex-wrap items-center gap-3">
@@ -82,22 +98,45 @@ const projects = [
               ))}
             </div>
           </div>
-          <a
-            class="order-1 block bg-[var(--ink-soft)] p-4 lg:order-2 lg:p-5"
-            href={p.links[0].href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`打开 ${p.name}`}
-          >
-            <img
-              src={p.image}
-              alt={p.imageAlt}
-              class="h-auto w-full rounded-[0.9rem] border border-[var(--line)] shadow-[0_18px_50px_-24px_rgba(0,0,0,0.8)]"
-              loading="lazy"
-              width="1200"
-              height="750"
-            />
-          </a>
+          <div class="order-1 bg-[var(--ink-soft)] p-4 lg:order-2 lg:p-5">
+            {p.video ? (
+              <figure class="m-0">
+                <video
+                  class="block h-auto w-full rounded-[0.9rem] border border-[var(--line)] bg-black shadow-[0_18px_50px_-24px_rgba(0,0,0,0.8)]"
+                  src={p.video}
+                  poster={p.poster}
+                  controls
+                  playsinline
+                  preload="metadata"
+                  width="1600"
+                  height="900"
+                  aria-label={p.imageAlt}
+                ></video>
+                {p.videoNote && (
+                  <figcaption class="mt-2.5 hidden px-1 text-[0.8rem] text-[var(--fg-mute)] lg:block">
+                    {p.videoNote}
+                  </figcaption>
+                )}
+              </figure>
+            ) : (
+              <a
+                class="block"
+                href={p.links[0].href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`打开 ${p.name}`}
+              >
+                <img
+                  src={p.image}
+                  alt={p.imageAlt}
+                  class="h-auto w-full rounded-[0.9rem] border border-[var(--line)] shadow-[0_18px_50px_-24px_rgba(0,0,0,0.8)]"
+                  loading="lazy"
+                  width="1200"
+                  height="750"
+                />
+              </a>
+            )}
+          </div>
         </div>
       </article>
     ))
