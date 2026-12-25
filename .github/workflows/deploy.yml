@@ -32,13 +32,6 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      # 让 Pages 的来源固定为 GitHub Actions，否则每次 push 还会多跑一个必失败的 Jekyll 构建。
-      - name: Point Pages at GitHub Actions
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
