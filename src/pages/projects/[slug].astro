@@ -1,0 +1,244 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project: p } = Astro.props;
+const others = projects.filter((x) => x.slug !== p.slug);
+const year = new Date().getFullYear();
+---
+
+<Base
+  title={`${p.name} · Vivian`}
+  description={`${p.headline}${p.blurb}`}
+>
+<article class="pt-8">
+  <a
+    href="/#work"
+    class="inline-flex items-center gap-1.5 text-[0.86rem] text-[var(--fg-mute)] transition-colors hover:text-[var(--fg)]"
+  >
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 6l-6 6 6 6"></path>
+    </svg>
+    全部项目
+  </a>
+
+  <header class="mt-7">
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="text-[clamp(2.1rem,5vw,3.3rem)] leading-tight font-semibold tracking-tight">{p.name}</h1>
+      <span class="chip">{p.tag}</span>
+    </div>
+    <p class="mt-4 max-w-2xl text-[1.12rem] leading-relaxed text-[var(--fg-soft)]">{p.headline}</p>
+    <div class="mt-7 flex flex-wrap gap-2.5">
+      {p.links.map((l) => (
+        <a
+          class:list={['btn', l.primary ? 'btn-primary' : 'btn-ghost']}
+          href={l.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {l.label}
+        </a>
+      ))}
+    </div>
+  </header>
+
+  {
+    p.video ? (
+      <figure class="mt-10 m-0">
+        <video
+          class="block h-auto w-full rounded-[1.1rem] border border-[var(--line)] bg-black shadow-[0_30px_80px_-40px_rgba(0,0,0,0.85)]"
+          src={p.video}
+          poster={p.poster}
+          controls
+          playsinline
+          preload="metadata"
+          width="1600"
+          height="900"
+          aria-label={p.imageAlt}
+        />
+        {p.videoNote && (
+          <figcaption class="mt-3 px-1 text-[0.82rem] text-[var(--fg-mute)]">{p.videoNote}</figcaption>
+        )}
+      </figure>
+    ) : (
+      p.cover && (
+        <figure class="mt-10 m-0">
+          <a
+            href={p.cover.src}
+            target="_blank"
+            rel="noreferrer"
+            class="block overflow-hidden rounded-[1.1rem] border border-[var(--line)] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.85)]"
+          >
+            <img
+              src={p.cover.src}
+              alt={p.cover.alt}
+              width={p.cover.width}
+              height={p.cover.height}
+              class="block h-auto w-full"
+            />
+          </a>
+          {p.cover.caption && (
+            <figcaption class="mt-3 px-1 text-[0.82rem] text-[var(--fg-mute)]">{p.cover.caption}</figcaption>
+          )}
+        </figure>
+      )
+    )
+  }
+
+  <section class="mt-14 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+    <div class="space-y-4 text-[1rem] leading-[1.85] text-[var(--fg-soft)]">
+      {p.intro.map((para) => <p>{para}</p>)}
+    </div>
+    <aside class="card h-fit p-6">
+      <h2 class="text-[0.74rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">速览</h2>
+      <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 text-[0.88rem]">
+        {p.meta.map((m) => (
+          <>
+            <dt class="text-[var(--fg-mute)]">{m.k}</dt>
+            <dd class="text-[var(--fg-soft)]">{m.v}</dd>
+          </>
+        ))}
+      </dl>
+    </aside>
+  </section>
+
+  <section class="mt-20">
+    <h2 class="text-[0.74rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">特性</h2>
+    <p class="mt-2.5 text-[0.8rem] text-[var(--fg-mute)]">截图都能点开，看 1920 宽的原图。</p>
+
+    {
+      p.features.map((f, i) => (
+        <div class="mt-10">
+          {i > 0 && <div class="rule mb-10" />}
+          {f.shot ? (
+            <div class="grid items-center gap-7 lg:grid-cols-[1.15fr_1fr]">
+              <div class:list={['order-1', f.flip ? 'lg:order-1' : 'lg:order-2']}>
+                <a
+                  href={f.shot.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="block overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--ink-soft)] shadow-[0_24px_60px_-40px_rgba(0,0,0,0.8)]"
+                >
+                  <img
+                    src={f.shot.src}
+                    alt={f.shot.alt}
+                    width={f.shot.width}
+                    height={f.shot.height}
+                    loading="lazy"
+                    class="block h-auto w-full"
+                  />
+                </a>
+                {f.shot.caption && (
+                  <p class="mt-2.5 px-1 text-[0.79rem] text-[var(--fg-mute)]">{f.shot.caption}</p>
+                )}
+              </div>
+              <div class:list={['order-2', f.flip ? 'lg:order-2' : 'lg:order-1']}>
+                <h3 class="text-[1.22rem] font-semibold tracking-tight">{f.title}</h3>
+                <p class="mt-3 text-[0.96rem] leading-[1.8] text-[var(--fg-soft)]">{f.body}</p>
+                {f.bullets && (
+                  <ul class="mt-4 space-y-2.5 text-[0.9rem] text-[var(--fg-soft)]">
+                    {f.bullets.map((b) => (
+                      <li class="flex gap-2.5">
+                        <span class="mt-[0.55rem] h-[0.28rem] w-[0.28rem] shrink-0 rounded-full bg-[var(--accent)]" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div class="max-w-3xl">
+              <h3 class="text-[1.22rem] font-semibold tracking-tight">{f.title}</h3>
+              <p class="mt-3 text-[0.96rem] leading-[1.8] text-[var(--fg-soft)]">{f.body}</p>
+              {f.bullets && (
+                <ul class="mt-4 space-y-2.5 text-[0.9rem] text-[var(--fg-soft)]">
+                  {f.bullets.map((b) => (
+                    <li class="flex gap-2.5">
+                      <span class="mt-[0.55rem] h-[0.28rem] w-[0.28rem] shrink-0 rounded-full bg-[var(--accent)]" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </section>
+
+  {
+    p.gallery && p.gallery.length > 0 && (
+      <section class="mt-20">
+        <h2 class="text-[0.74rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">再看几张</h2>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          {p.gallery.map((g) => (
+            <figure class="m-0">
+              <a
+                href={g.src}
+                target="_blank"
+                rel="noreferrer"
+                class="block overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--ink-soft)]"
+              >
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  width={g.width}
+                  height={g.height}
+                  loading="lazy"
+                  class="block h-auto w-full"
+                />
+              </a>
+              {g.caption && <figcaption class="mt-2.5 px-1 text-[0.79rem] text-[var(--fg-mute)]">{g.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    p.notes && (
+      <section class="mt-20">
+        <div class="card p-7">
+          <h2 class="text-[1rem] font-semibold">{p.notes.title}</h2>
+          <ul class="mt-4 space-y-2.5 text-[0.92rem] leading-relaxed text-[var(--fg-soft)]">
+            {p.notes.items.map((n) => (
+              <li class="flex gap-2.5">
+                <span class="mt-[0.55rem] h-[0.28rem] w-[0.28rem] shrink-0 rounded-full bg-[var(--accent)]" />
+                <span>{n}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            {p.links.map((l) => (
+              <a class="btn btn-ghost !px-3.5 !py-2 !text-[0.86rem]" href={l.href} target="_blank" rel="noreferrer">
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mt-20">
+    <div class="rule mb-8"></div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <a class="link-underline text-[0.9rem] text-[var(--fg-soft)]" href="/#work">← 回到项目列表</a>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-[0.9rem]">
+        {others.map((o) => (
+          <a class="link-underline text-[var(--fg-soft)]" href={`/projects/${o.slug}/`}>另一个项目：{o.name} →</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <p class="mt-10 text-[0.8rem] text-[var(--fg-mute)]">© {year} Vivian · 写给自己的项目页</p>
+</article>
+</Base>

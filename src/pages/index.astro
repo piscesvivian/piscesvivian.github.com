@@ -1,43 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const projects = [
-  {
-    name: 'SoliShadow 孤影',
-    tag: '桌面工具 · 在用',
-    blurb: '本地图片去重。选几个文件夹，它把字节相同、肉眼一样的照片分成组，留一份，其余走回收站——全程不联网。',
-    points: [
-      'Rust + GPUI 原生窗口，百万级文件也能边扫边看结果',
-      '190 个样张实测：31 组重复、41 份可清、18.6 MB 可回收',
-      '删除只进回收站，每一次移除都写进日志',
-    ],
-    links: [
-      { label: '源码', href: 'https://github.com/piscesvivian/SoliShadow' },
-      {
-        label: '下载 0.2.5',
-        href: 'https://github.com/piscesvivian/SoliShadow/releases/latest',
-      },
-    ],
-    image: '/solishadow.jpg',
-    imageAlt: 'SoliShadow 的结果页：左边重复组列表，中间同一个场景的四份副本，右边是预览面板',
-  },
-  {
-    name: 'dsh-mini-egg',
-    tag: '插件 · 在用',
-    blurb:
-      'DeepSeek Harness 的插件。在对话里发一句「你好mini」，页面正中升起一块 MINI 车机风格的圆屏桌面：弧仪表、圆形应用窗口、会说话的圆环。',
-    points: [
-      '唤醒词与确认词在宿主侧就拦住了，不进模型、不占 token',
-      '「明白了」念完再停一秒才放视频，视频从仪器层背后流过去，播完淡回桌面',
-      '上下文占用、缓存命中、累计 token 都是当前会话的真实事件',
-    ],
-    links: [{ label: '源码', href: 'https://github.com/piscesvivian/dsh-mini-egg' }],
-    video: '/dsh-mini-egg.mp4',
-    poster: '/dsh-mini-egg-poster.jpg',
-    videoNote: '真实录屏：发一句「你好mini」，圆屏升起来。',
-    imageAlt: '圆屏桌面在 DeepSeek Harness 里升起：中间是圆环与视频，周围是上下文、缓存、风扇三条弧仪表',
-  },
-];
+import { projects } from '../data/projects';
 ---
 
 <Base>
@@ -73,7 +36,13 @@ const projects = [
         <div class="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
           <div class="order-2 flex flex-col justify-center p-7 sm:p-9 lg:order-1">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="text-2xl font-semibold tracking-tight whitespace-nowrap">{p.name}</h3>
+              <a class="group/name" href={`/projects/${p.slug}/`}>
+                <h3
+                  class="text-2xl font-semibold tracking-tight whitespace-nowrap transition-colors group-hover/name:text-[var(--accent-soft)]"
+                >
+                  {p.name}
+                </h3>
+              </a>
               <span class="chip">{p.tag}</span>
             </div>
             <p class="mt-4 text-[0.98rem] leading-relaxed text-[var(--fg-soft)]">{p.blurb}</p>
@@ -86,6 +55,12 @@ const projects = [
               ))}
             </ul>
             <div class="mt-7 flex flex-wrap gap-2.5">
+              <a class="btn btn-primary !px-3.5 !py-2 !text-[0.88rem]" href={`/projects/${p.slug}/`}>
+                看详情
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
               {p.links.map((l) => (
                 <a
                   class="btn btn-ghost !px-3.5 !py-2 !text-[0.88rem]"
@@ -121,10 +96,8 @@ const projects = [
             ) : (
               <a
                 class="block"
-                href={p.links[0].href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`打开 ${p.name}`}
+                href={`/projects/${p.slug}/`}
+                aria-label={`查看 ${p.name} 的详情`}
               >
                 <img
                   src={p.image}
