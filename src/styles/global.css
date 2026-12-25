@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+/* 亮/暗两套变量都挂在 :root 上，脚本只切换 <html data-theme>。 */
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #08080a;
+  --ink-soft: #0e0e12;
+  --card: rgba(255, 255, 255, 0.045);
+  --card-strong: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --fg: #f4f4f5;
+  --fg-soft: #b6b6bd;
+  --fg-mute: #7e7e88;
+  --accent: #ff5b3d;
+  --accent-soft: #ffb27a;
+  --glow: rgba(255, 91, 61, 0.28);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #fbfaf8;
+  --ink-soft: #f3f1ec;
+  --card: rgba(12, 12, 14, 0.035);
+  --card-strong: rgba(12, 12, 14, 0.06);
+  --line: rgba(12, 12, 14, 0.1);
+  --line-strong: rgba(12, 12, 14, 0.18);
+  --fg: #16161a;
+  --fg-soft: #4b4b53;
+  --fg-mute: #78787f;
+  --accent: #d93a1c;
+  --accent-soft: #b45309;
+  --glow: rgba(217, 58, 28, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* 页面顶部的暖光：一层柔和的径向渐变，不占版面但让深色不闷。 */
+.aura {
+  position: fixed;
+  inset: -20% -10% auto -10%;
+  height: 70vh;
+  background:
+    radial-gradient(50% 60% at 22% 30%, var(--glow), transparent 70%),
+    radial-gradient(40% 50% at 82% 10%, rgba(122, 120, 255, 0.16), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-lines {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(70% 50% at 50% 0%, #000 20%, transparent 75%);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 浅色下暖光要更淡：深色靠光提气，浅色靠留白，光一重就发脏。 */
+html[data-theme="light"] .aura {
+  background:
+    radial-gradient(46% 52% at 20% 22%, rgba(255, 150, 92, 0.16), transparent 72%),
+    radial-gradient(34% 40% at 86% 4%, rgba(126, 150, 255, 0.12), transparent 74%);
+  filter: blur(20px);
+}
+
+html[data-theme="light"] .grid-lines {
+  opacity: 0.32;
+  mask-image: radial-gradient(58% 42% at 50% 0%, #000 10%, transparent 70%);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--fg-soft);
+  background: var(--card);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: #3ddc84;
+  box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.16);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #fff);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--fg);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--card-strong);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.001);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.name-gradient {
+  background: linear-gradient(96deg, var(--fg) 6%, var(--accent-soft) 52%, var(--accent) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="light"] .name-gradient {
+  background: linear-gradient(96deg, #16161a 4%, #e2571f 54%, #ff9d4d 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+}
+
+/* 文章正文 */
+.prose-post {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--fg-soft);
+}
+
+.prose-post h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: var(--fg);
+  margin: 2.4rem 0 0.9rem;
+}
+
+.prose-post h3 {
+  font-size: 1.1rem;
+  font-weight: 620;
+  color: var(--fg);
+  margin: 1.9rem 0 0.6rem;
+}
+
+.prose-post p,
+.prose-post ul,
+.prose-post ol {
+  margin: 0.9rem 0;
+}
+
+.prose-post ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+}
+
+.prose-post li {
+  margin: 0.35rem 0;
+}
+
+.prose-post code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: 0.35rem;
+  background: var(--card-strong);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+
+.prose-post pre {
+  margin: 1.1rem 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+/* 代码高亮是 shiki 双主题，按 data-theme 切 */
+.prose-post pre.astro-code {
+  background: var(--ink-soft) !important;
+}
+
+html[data-theme="dark"] .prose-post pre.astro-code,
+html[data-theme="dark"] .prose-post pre.astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+html[data-theme="light"] .prose-post pre.astro-code,
+html[data-theme="light"] .prose-post pre.astro-code span {
+  color: var(--shiki-light) !important;
+}
+
+.prose-post pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.prose-post a {
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-post h4 {
+  font-size: 1rem;
+  font-weight: 640;
+  color: var(--fg);
+  margin: 1.7rem 0 0.5rem;
+}
+
+.prose-post h2,
+.prose-post h3,
+.prose-post h4 {
+  scroll-margin-top: 4.5rem;
+}
+
+.prose-post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--fg-soft);
+  font-size: 0.98rem;
+}
+
+.prose-post blockquote p {
+  margin: 0.5rem 0;
+}
+
+.prose-post hr {
+  margin: 2rem 0;
+  border: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 长笔记的目录：默认收起，点开是两栏 */
+.toc {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+  padding: 0.9rem 1.1rem;
+}
+
+.toc summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+  list-style: none;
+}
+
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc summary::after {
+  content: "＋";
+  float: right;
+  color: var(--fg-mute);
+  font-weight: 400;
+}
+
+.toc[open] summary::after {
+  content: "－";
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: toc;
+}
+
+.toc li a {
+  display: block;
+  padding: 0.2rem 0;
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.toc li a:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+
+const projects = [
+  {
+    name: 'SoliShadow 孤影',
+    tag: '桌面工具 · 在用',
+    blurb: '本地图片去重。选几个文件夹，它把字节相同、肉眼一样的照片分成组，留一份，其余走回收站——全程不联网。',
+    points: [
+      'Rust + GPUI 原生窗口，百万级文件也能边扫边看结果',
+      '190 个样张实测：31 组重复、41 份可清、18.6 MB 可回收',
+      '删除只进回收站，每一次移除都写进日志',
+    ],
+    links: [
+      { label: '源码', href: 'https://github.com/piscesvivian/SoliShadow' },
+      {
+        label: '下载 0.2.5',
+        href: 'https://github.com/piscesvivian/SoliShadow/releases/latest',
+      },
+    ],
+    image: '/solishadow.jpg',
+    imageAlt: 'SoliShadow 的结果页：左边重复组列表，中间同一个场景的四份副本，右边是预览面板',
+  },
+];
+---
+
+<Base>
+<section class="pt-10 pb-20 sm:pt-16">
+  <span class="chip"><span class="dot"></span>正在打磨 SoliShadow</span>
+  <h1 class="mt-6 max-w-4xl text-[clamp(2.6rem,7vw,4.6rem)] leading-[1.04] font-semibold tracking-tight">
+    把重复的事<br class="hidden sm:block" />
+    <span class="name-gradient">交给代码。</span>
+  </h1>
+  <p class="mt-6 max-w-2xl text-[1.06rem] leading-relaxed text-[var(--fg-soft)]">
+    我是 Vivian，做桌面软件，也折腾跑在自己机器上的 AI 工作流。主力是 Rust 和 GPUI：
+    界面要好看，操作要顺手，数据尽量别离开这台电脑。
+  </p>
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <a class="btn btn-primary" href="#work">看项目</a>
+    <a class="btn btn-ghost" href="https://github.com/piscesvivian" target="_blank" rel="noreferrer">
+      GitHub
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M7 17 17 7M9 7h8v8"></path>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<section id="work" class="scroll-mt-24">
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <h2 class="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">Projects</h2>
+    <span class="text-[0.85rem] text-[var(--fg-mute)]">都是自己每天在用的东西</span>
+  </div>
+
+  {
+    projects.map((p) => (
+      <article class="card overflow-hidden">
+        <div class="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
+          <div class="order-2 flex flex-col justify-center p-7 sm:p-9 lg:order-1">
+            <div class="flex items-center gap-3">
+              <h3 class="text-2xl font-semibold tracking-tight">{p.name}</h3>
+              <span class="chip">{p.tag}</span>
+            </div>
+            <p class="mt-4 text-[0.98rem] leading-relaxed text-[var(--fg-soft)]">{p.blurb}</p>
+            <ul class="mt-5 space-y-2.5 text-[0.93rem] text-[var(--fg-soft)]">
+              {p.points.map((point) => (
+                <li class="flex gap-2.5">
+                  <span class="mt-[0.55rem] h-[0.3rem] w-[0.3rem] shrink-0 rounded-full bg-[var(--accent)]" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-7 flex flex-wrap gap-2.5">
+              {p.links.map((l) => (
+                <a
+                  class="btn btn-ghost !px-3.5 !py-2 !text-[0.88rem]"
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <a
+            class="order-1 block bg-[var(--ink-soft)] p-3 lg:order-2"
+            href={p.links[0].href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`打开 ${p.name}`}
+          >
+            <img
+              src={p.image}
+              alt={p.imageAlt}
+              class="h-auto w-full rounded-[0.9rem] border border-[var(--line)] shadow-[0_18px_50px_-24px_rgba(0,0,0,0.8)]"
+              loading="lazy"
+              width="1200"
+              height="750"
+            />
+          </a>
+        </div>
+      </article>
+    ))
+  }
+
+  <div class="mt-5 grid gap-5 sm:grid-cols-2">
+    <article class="card p-6">
+      <h3 class="text-[1.02rem] font-semibold">GPUI Kit Showcases</h3>
+      <p class="mt-2.5 text-[0.9rem] leading-relaxed text-[var(--fg-soft)]">
+        SoliShadow 已收录进 longbridge 的 GPUI 应用清单，和一批 GPUI 桌面应用放在一起。
+      </p>
+      <a
+        class="link-underline mt-4 inline-flex text-[0.88rem] text-[var(--accent-soft)]"
+        href="https://github.com/longbridge/gpui-kit-showcases/pull/133"
+        target="_blank"
+        rel="noreferrer">看收录记录 →</a
+      >
+    </article>
+    <article class="card p-6">
+      <h3 class="text-[1.02rem] font-semibold">这个网站</h3>
+      <p class="mt-2.5 text-[0.9rem] leading-relaxed text-[var(--fg-soft)]">
+        Astro 静态生成，Tailwind 写样式，纯 HTML 上线。没有数据库、没有跟踪脚本，加载一次就能读完。
+      </p>
+      <a
+        class="link-underline mt-4 inline-flex text-[0.88rem] text-[var(--accent-soft)]"
+        href="https://github.com/piscesvivian/piscesvivian.github.com"
+        target="_blank"
+        rel="noreferrer">看源码 →</a
+      >
+    </article>
+  </div>
+</section>
+
+<section id="writing" class="mt-24 scroll-mt-24">
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <h2 class="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">Writing</h2>
+    <span class="text-[0.85rem] text-[var(--fg-mute)]">想起来才写，不追更新频率</span>
+  </div>
+  <a class="card group flex items-center justify-between gap-6 p-6" href="/writing/start-learn-linux/">
+    <div>
+      <h3 class="text-[1.05rem] font-semibold group-hover:text-[var(--accent-soft)]">开始学 Linux</h3>
+      <p class="mt-1.5 text-[0.9rem] text-[var(--fg-soft)]">2014 年留的一份笔记：看 CPU、看内存、看磁盘，全靠在 /proc 里翻。</p>
+    </div>
+    <span class="shrink-0 text-[0.82rem] text-[var(--fg-mute)]">2014-09-23</span>
+  </a>
+</section>
+
+<section id="about" class="mt-24 scroll-mt-24">
+  <h2 class="mb-6 text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--fg-mute)] uppercase">About</h2>
+  <div class="card p-7 sm:p-9">
+    <p class="max-w-3xl text-[1rem] leading-relaxed text-[var(--fg-soft)]">
+      白天写代码，晚上继续写。喜欢把工具链摸到底层：内存怎么分配、IO 怎么排队、界面为什么卡。
+      近几年在做桌面端的 Rust 应用，也在本地跑图像与视频模型，尽量让重活留在自己的显卡上。
+    </p>
+    <div class="mt-6 flex flex-wrap gap-2">
+      <span class="chip">Rust</span>
+      <span class="chip">GPUI</span>
+      <span class="chip">Windows 桌面</span>
+      <span class="chip">本地 AI 工作流</span>
+      <span class="chip">ComfyUI</span>
+    </div>
+    <div class="rule my-7"></div>
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-[0.9rem]">
+      <a class="link-underline text-[var(--fg-soft)]" href="https://github.com/piscesvivian" target="_blank" rel="noreferrer">GitHub · @piscesvivian</a>
+      <a class="link-underline text-[var(--fg-soft)]" href="https://github.com/piscesvivian/SoliShadow" target="_blank" rel="noreferrer">SoliShadow 仓库</a>
+    </div>
+  </div>
+</section>
+</Base>

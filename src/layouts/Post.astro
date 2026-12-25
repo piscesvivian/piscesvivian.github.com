@@ -1,0 +1,56 @@
+---
+import Base from './Base.astro';
+
+type Heading = { depth: number; slug: string; text: string };
+
+const props = Astro.props as Record<string, unknown>;
+// 这个 Astro 版本给 Markdown 布局传的是 { frontmatter, headings, ... }，字段都嵌在 frontmatter 里。
+const fm = (props.frontmatter ?? props) as Record<string, unknown>;
+
+const title = String(fm.title ?? '未命名');
+const description = String(fm.description ?? '');
+const rawDate = fm.date;
+const parsed = rawDate instanceof Date ? rawDate : new Date(String(rawDate ?? ''));
+const iso = Number.isNaN(parsed.getTime()) ? '' : parsed.toISOString().slice(0, 10);
+
+const headings = (props.headings ?? []) as Heading[];
+// 只列一、二级小节，太长的大纲没人看。
+const toc = headings.filter((h) => h.depth >= 3 && h.depth <= 4);
+---
+
+<Base title={`${title} · Vivian`} description={description}>
+  <article class="pt-6">
+    <a class="link-underline text-[0.86rem] text-[var(--fg-mute)]" href="/#writing">← 回到首页</a>
+    <header class="mt-7 max-w-3xl">
+      <h1 class="text-[clamp(1.9rem,4.4vw,2.8rem)] leading-tight font-semibold tracking-tight">{title}</h1>
+      <p class="mt-4 text-[1rem] leading-relaxed text-[var(--fg-soft)]">{description}</p>
+      <div class="mt-5 flex items-center gap-3 text-[0.82rem] text-[var(--fg-mute)]">
+        {iso && <time datetime={iso}>{iso}</time>}
+        {iso && <span class="h-[0.9rem] w-px bg-[var(--line-strong)]"></span>}
+        <span>归档笔记</span>
+      </div>
+    </header>
+    {
+      toc.length > 3 && (
+        <details class="toc mt-8 max-w-3xl">
+          <summary>目录 · {toc.length} 节</summary>
+          <ol class="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )
+    }
+    <div class="rule mt-8"></div>
+    <div class="prose-post mt-8 max-w-3xl">
+      <slot />
+    </div>
+  </article>
+
+  <div class="mt-16 max-w-3xl">
+    <a class="btn btn-ghost" href="/">回到首页</a>
+  </div>
+</Base>

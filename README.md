@@ -1,40 +1,44 @@
-# Jekyll-Bootstrap
+# piscesvivian.github.io
 
-The quickest way to start and publish your Jekyll powered blog. 100% compatible with GitHub pages
+个人站点：写自己做的桌面软件，和跑在自己机器上的 AI 工作流。
 
-## Usage
+线上地址 <https://piscesvivian.github.io/>
 
-For all usage and documentation please see: <http://jekyllbootstrap.com>
+## 技术栈
 
-## Version
+- [Astro 5](https://astro.build/) 纯静态生成，没有数据库、没有后端
+- [Tailwind CSS 4](https://tailwindcss.com/) 写样式，深浅两套主题变量
+- 字体全部用系统字体栈，不引外链字体，国内打开不用等
+- 部署走 GitHub Actions → GitHub Pages（`.github/workflows/deploy.yml`）
 
-0.3.0 - stable and versioned using [semantic versioning](http://semver.org/).
+## 本地开发
 
-**NOTE:** 0.3.0 introduces a new theme which is not backwards compatible in the sense it won't _look_ like the old version.
-However, the actual API has not changed at all.
-You might want to run 0.3.0 in a branch to make sure you are ok with the theme design changes.
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # 产物在 dist/
+npm run preview    # 预览构建结果
+```
 
-## Contributing
+## 目录
 
+```
+src/
+  layouts/Base.astro     外壳：导航、主题切换、页脚
+  layouts/Post.astro     文章版式，带自动目录
+  pages/index.astro      首页：项目、写作、关于
+  pages/404.astro
+  pages/rss.xml.ts       RSS
+  pages/writing/*.md     文章
+  styles/global.css      主题变量与自写组件类
+public/                  静态资源（favicon、图片、robots.txt）
+```
 
-To contribute to the framework please make sure to checkout your branch based on `jb-development`!!
-This is very important as it allows me to accept your pull request without having to publish a public version release.
+## 加一篇文章
 
-Small, atomic Features, bugs, etc.
-Use the `jb-development` branch but note it will likely change fast as pull requests are accepted.
-Please rebase as often as possible when working.
-Work on small, atomic features/bugs to avoid upstream commits affecting/breaking your development work.
+在 `src/pages/writing/` 下新建 `.md`，frontmatter 写 `layout`、`title`、`description`、`date` 四项，
+然后在 `src/pages/index.astro` 的写作列表里加一条。文章里的一/二级小节会自动生成目录。
 
-For Big Features or major API extensions/edits:
-This is the one case where I'll accept pull-requests based off the master branch.
-This allows you to work in isolation but it means I'll have to manually merge your work into the next public release.
-Translation : it might take a bit longer so please be patient! (but sincerely thank you).
+## 许可
 
-**Jekyll-Bootstrap Documentation Website.**
-
-The documentation website at <http://jekyllbootstrap.com> is maintained at https://github.com/plusjade/jekyllbootstrap.com
-
-
-## License
-
-[MIT](http://opensource.org/licenses/MIT)
+站点代码 MIT；文章与图片版权归作者。

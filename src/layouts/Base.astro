@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Vivian · 桌面软件与本地 AI',
+  description = 'piscesvivian 的个人站点：用 Rust 和 GPUI 写桌面软件，把本地 AI 工作流跑在自己的机器上。',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#08080a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- 先定主题再渲染，避免刷新时白闪 -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh">
+    <div class="aura"></div>
+    <div class="grid-lines"></div>
+    <div class="shell flex min-h-dvh flex-col">
+      <header class="flex items-center justify-between py-6">
+        <a href="/" class="flex items-center gap-2.5 text-[0.95rem] font-semibold tracking-tight">
+          <span class="grid h-8 w-8 place-items-center rounded-[0.6rem] bg-[var(--accent)] text-[0.8rem] font-bold text-white"
+            >V</span
+          >
+          <span>piscesvivian</span>
+        </a>
+        <nav class="flex items-center gap-1 text-[0.9rem] text-[var(--fg-soft)]">
+          <a class="link-underline hidden rounded-lg px-3 py-2 hover:text-[var(--fg)] sm:block" href="/#work">项目</a>
+          <a class="link-underline hidden rounded-lg px-3 py-2 hover:text-[var(--fg)] sm:block" href="/#writing">写作</a>
+          <a class="link-underline hidden rounded-lg px-3 py-2 hover:text-[var(--fg)] sm:block" href="/#about">关于</a>
+          <a
+            class="link-underline rounded-lg px-3 py-2 hover:text-[var(--fg)]"
+            href="https://github.com/piscesvivian"
+            target="_blank"
+            rel="noreferrer">GitHub</a
+          >
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="切换深浅色"
+            class="ml-1 grid h-9 w-9 place-items-center rounded-lg border border-[var(--line)] hover:border-[var(--line-strong)]"
+          >
+            <svg id="icon-sun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+            </svg>
+            <svg id="icon-moon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-24 flex flex-col gap-3 border-t border-[var(--line)] py-8 text-[0.85rem] text-[var(--fg-mute)] sm:flex-row sm:items-center sm:justify-between">
+        <span>© {new Date().getFullYear()} Vivian · 一个自己会用的网站</span>
+        <span class="flex items-center gap-4">
+          <a class="link-underline hover:text-[var(--fg-soft)]" href="https://github.com/piscesvivian/SoliShadow" target="_blank" rel="noreferrer">SoliShadow</a>
+          <a class="link-underline hover:text-[var(--fg-soft)]" href="/rss.xml">RSS</a>
+          <span>Astro + Tailwind · GitHub Pages</span>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle')!;
+      const sun = document.getElementById('icon-sun')!;
+      const moon = document.getElementById('icon-moon')!;
+
+      const paint = () => {
+        const dark = root.dataset.theme !== 'light';
+        sun.style.display = dark ? 'block' : 'none';
+        moon.style.display = dark ? 'none' : 'block';
+      };
+      paint();
+
+      toggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', root.dataset.theme);
+        paint();
+      });
+    </script>
+  </body>
+</html>
