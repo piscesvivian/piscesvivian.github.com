@@ -23,8 +23,6 @@ export type Project = {
   points: string[];
   headline: string;
   links: { label: string; href: string; primary?: boolean }[];
-  /** 首页卡片用的静态图或视频 */
-  image?: string;
   imageAlt: string;
   video?: string;
   poster?: string;
@@ -58,7 +56,6 @@ export const projects: Project[] = [
         primary: true,
       },
     ],
-    image: '/solishadow.jpg',
     imageAlt: 'SoliShadow 的结果页：左边重复组列表，中间同一个场景的四份副本，右边是预览面板',
     cover: {
       src: '/projects/solishadow/results.webp',

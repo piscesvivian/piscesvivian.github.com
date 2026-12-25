@@ -95,17 +95,17 @@ import { projects } from '../data/projects';
               </figure>
             ) : (
               <a
-                class="block"
+                class="block w-full"
                 href={`/projects/${p.slug}/`}
                 aria-label={`查看 ${p.name} 的详情`}
               >
                 <img
-                  src={p.image}
-                  alt={p.imageAlt}
+                  src={p.cover?.src}
+                  alt={p.cover?.alt ?? p.imageAlt}
                   class="h-auto w-full rounded-[0.9rem] border border-[var(--line)] shadow-[0_18px_50px_-24px_rgba(0,0,0,0.8)]"
                   loading="lazy"
-                  width="1200"
-                  height="750"
+                  width={p.cover?.width ?? 1200}
+                  height={p.cover?.height ?? 750}
                 />
               </a>
             )}
