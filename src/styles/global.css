@@ -59,7 +59,7 @@ body {
 /* 页面顶部的暖光：一层柔和的径向渐变，不占版面但让深色不闷。 */
 .aura {
   position: fixed;
-  inset: -20% -10% auto -10%;
+  inset: -20% 0 auto 0;
   height: 70vh;
   background:
     radial-gradient(50% 60% at 22% 30%, var(--glow), transparent 70%),
@@ -72,6 +72,7 @@ body {
 .grid-lines {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
@@ -215,6 +216,9 @@ html[data-theme="light"] .name-gradient {
   font-size: 1.02rem;
   line-height: 1.85;
   color: var(--fg-soft);
+  /* 长 URL、长命令在窄屏上也要能折，别把页面撑宽 */
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .prose-post h2 {
@@ -266,6 +270,21 @@ html[data-theme="light"] .name-gradient {
   font-family: var(--font-mono);
   font-size: 0.84rem;
   line-height: 1.7;
+  /* 终端命令很长，手机上不能撑出横向滚动 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prose-post pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+.prose-post pre .line {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* 代码高亮是 shiki 双主题，按 data-theme 切 */

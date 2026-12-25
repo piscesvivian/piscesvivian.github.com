@@ -28,12 +28,11 @@ const projects = [
 <section class="pt-10 pb-20 sm:pt-16">
   <span class="chip"><span class="dot"></span>正在打磨 SoliShadow</span>
   <h1 class="mt-6 max-w-4xl text-[clamp(2.6rem,7vw,4.6rem)] leading-[1.04] font-semibold tracking-tight">
-    把重复的事<br class="hidden sm:block" />
+    把重复的事<br />
     <span class="name-gradient">交给代码。</span>
   </h1>
   <p class="mt-6 max-w-2xl text-[1.06rem] leading-relaxed text-[var(--fg-soft)]">
-    我是 Vivian，做桌面软件，也折腾跑在自己机器上的 AI 工作流。主力是 Rust 和 GPUI：
-    界面要好看，操作要顺手，数据尽量别离开这台电脑。
+    我是 Vivian，做桌面软件，也折腾跑在自己机器上的 AI 工作流。主力是 Rust 和 GPUI：界面要好看，操作要顺手，数据尽量别离开这台电脑。
   </p>
   <div class="mt-8 flex flex-wrap items-center gap-3">
     <a class="btn btn-primary" href="#work">看项目</a>
@@ -57,8 +56,8 @@ const projects = [
       <article class="card overflow-hidden">
         <div class="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
           <div class="order-2 flex flex-col justify-center p-7 sm:p-9 lg:order-1">
-            <div class="flex items-center gap-3">
-              <h3 class="text-2xl font-semibold tracking-tight">{p.name}</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-2xl font-semibold tracking-tight whitespace-nowrap">{p.name}</h3>
               <span class="chip">{p.tag}</span>
             </div>
             <p class="mt-4 text-[0.98rem] leading-relaxed text-[var(--fg-soft)]">{p.blurb}</p>
@@ -84,7 +83,7 @@ const projects = [
             </div>
           </div>
           <a
-            class="order-1 block bg-[var(--ink-soft)] p-3 lg:order-2"
+            class="order-1 block bg-[var(--ink-soft)] p-4 lg:order-2 lg:p-5"
             href={p.links[0].href}
             target="_blank"
             rel="noreferrer"

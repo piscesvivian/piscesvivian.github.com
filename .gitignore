@@ -6,3 +6,6 @@ dist/
 # 系统垃圾
 Thumbs.db
 .DS_Store
+
+# 本地验收截图
+shots/
